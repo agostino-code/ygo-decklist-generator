@@ -5,7 +5,7 @@ import path from 'path';
 import { userParser } from '@/types/global';
 
 export async function POST(req: NextRequest) {
-  // try {
+  try {
     const id = crypto.randomUUID();
 
     //   const tmpDir = path.join('.', 'tmp');
@@ -56,8 +56,8 @@ export async function POST(req: NextRequest) {
         'Content-Disposition': 'attachment; filename="decklist.pdf"',
       },
     });
-  // } catch (err) {
-  //   console.error("API error:", err);
-  //   return NextResponse.json({ error: (err as Error).message }, { status: 500 });
-  // }
+  } catch (err) {
+    console.error("API error:", err);
+    return NextResponse.json({ error: (err as Error).message }, { status: 500 });
+  }
 }
