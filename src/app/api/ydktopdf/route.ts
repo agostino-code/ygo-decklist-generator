@@ -1,11 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ydkeOrYdkToPdf } from '@/lib/ydktopdf';
 import fs from 'fs/promises';
+import fsSync from 'fs';
 import path from 'path';
 import { userParser } from '@/types/global';
 
 export async function POST(req: NextRequest) {
   const id = crypto.randomUUID();
+
+    const tmpDir = path.join('.', 'tmp');
+  // Crea la cartella tmp se non esiste
+  if (!fsSync.existsSync(tmpDir)) {
+    await fs.mkdir(tmpDir);
+  }
+
   const formData = await req.formData();
   const file = formData.get('file') as File;
   const ydkeLink = formData.get('ydkeLink')?.toString() || '';
