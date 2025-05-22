@@ -161,8 +161,8 @@ export default function Home() {
         </form>
       </div>
 
-      <footer className="text-center w-full p-4 bg-gray-100 rounded shadow mt-8">
-        <p className="text-sm text-gray-500 mt-4">
+      <footer className="text-center w-full p-4 bg-gray-100 rounded shadow">
+        <p className="text-sm text-gray-500">
           This tool is for educational purposes only.
         </p>
         <p className="text-sm text-gray-500">
