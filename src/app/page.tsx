@@ -1,102 +1,137 @@
+'use client'
+
 import Image from "next/image";
+import React, { useRef, useState } from "react";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const ydkeInputRef = useRef<HTMLInputElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const file = fileInputRef.current?.files?.length
+      ? fileInputRef.current.files[0]
+      : null;
+    const ydkeLink = ydkeInputRef.current?.value || "";
+
+    if (!file && !ydkeLink) {
+      e.preventDefault();
+      alert("Please upload a YDK file or enter a YDKE link.");
+      return;
+    }
+  }
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen py-2">
+      <h1 className="text-4xl font-bold mb-4">YDK to PDF Converter</h1>
+      <p className="text-lg mb-8">Convert your YDK files to PDF format.</p>
+      {/* <Image
+        src="/images/ydk-to-pdf.png"
+        alt="YDK to PDF"
+        width={500}
+        height={500}
+        className="mb-8"
+      /> */}
+
+      <div className="w-full max-w-md bg-white rounded shadow p-6 mb-8">
+        <form
+          action="/api/ydktopdf"
+          method="POST"
+          encType="multipart/form-data"
+          className="flex flex-col gap-4"
+          onSubmit={handleSubmit}
+        >
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            First Name
+            <input
+              type="text"
+              name="firstname"
+              placeholder="Enter your first name"
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Last Name
+            <input
+              type="text"
+              name="lastname"
+              placeholder="Enter your last name"
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
+            />
+          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Card Game ID
+            <input
+              type="text"
+              name="cardgameid"
+              placeholder="Enter your card game ID"
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
+            />
+          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Country
+            <input
+              type="text"
+              name="country"
+              placeholder="Enter your country"
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
+            />
+          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Event Name
+            <input
+              type="text"
+              name="eventname"
+              placeholder="Enter the event name"
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
+            />
+          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Event Date
+            <input
+              type="date"
+              name="eventdate"
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
+            />
+          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Upload YDK File
+            <input
+              type="file"
+              name="file"
+              accept=".ydk"
+              ref={fileInputRef}
+              className="mt-1 block w-full text-sm text-gray-600"
+            />
+          </label>
+          <div className="text-center text-gray-500">or</div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Insert ydke link
+            <input
+              type="url"
+              name="ydkeLink"
+              placeholder="ydke://..."
+              ref={ydkeInputRef}
+              className="mt-1 block w-full rounded border border-gray-300 p-2"
+            />
+          </label>
+          <button
+            type="submit"
+            className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed"
+            disabled={isSubmitting}
           >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+            Convert YDK to PDF
+          </button>
+        </form>
+      </div>
+
+      <footer className="mt-8 text-center w-full p-4 bg-gray-100">
+        <p className="text-sm text-gray-500 mt-4">
+          This tool is for educational purposes only.
+        </p>
+        <p className="text-sm text-gray-500">
+          &copy; 2025 Albanian Team. All rights reserved.
+        </p>
       </footer>
     </div>
   );
