@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ydkeOrYdkToPdf } from '@/lib/ydktopdf';
 import fs from 'fs/promises';
-import fsSync from 'fs';
 import path from 'path';
 import { userParser } from '@/types/global';
 
