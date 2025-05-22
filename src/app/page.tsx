@@ -49,7 +49,7 @@ export default function Home() {
 
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4">
       <h1 className="text-4xl mt-4 font-bold mb-4">YDK to Official Deck List</h1>
       <p className="text-lg mb-8">Convert your YDK to PDF Deck List.</p>
       {/* <Image
@@ -161,7 +161,7 @@ export default function Home() {
         </form>
       </div>
 
-      <footer className="text-center w-full p-4 bg-gray-100">
+      <footer className="text-center w-full p-4 bg-gray-100 rounded shadow mt-8">
         <p className="text-sm text-gray-500 mt-4">
           This tool is for educational purposes only.
         </p>
