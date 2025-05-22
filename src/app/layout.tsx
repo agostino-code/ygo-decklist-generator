@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Yu-Gi-Oh! YDK to PDF Converter",
-  description: "Convert your YDK files to PDF format. Easy and fast.",
+  description: "Convert your YDK files to Official Deck List PDF format. Easy and fast.",
 };
 
 export default function RootLayout({

@@ -22,8 +22,8 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1 className="text-4xl font-bold mb-4">YDK to PDF Converter</h1>
-      <p className="text-lg mb-8">Convert your YDK files to PDF format.</p>
+      <h1 className="text-4xl mt-4 font-bold mb-4">YDK to Official Deck List</h1>
+      <p className="text-lg mb-8">Convert your YDK to PDF Deck List.</p>
       {/* <Image
         src="/images/ydk-to-pdf.png"
         alt="YDK to PDF"
@@ -31,7 +31,16 @@ export default function Home() {
         height={500}
         className="mb-8"
       /> */}
-
+      <button
+        className="mb-6 bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition"
+        onClick={() => window.open('https://ygoprodeck.com/deckbuilder/', '_blank')}
+        type="button"
+      >
+        Open Deck Builder
+      </button>
+      <p className="text-sm text-gray-400 mb-4">
+        Compatible with YDK files from YGOPRO, DuelingBook and EdoPro.
+      </p>
       <div className="w-full max-w-md bg-white rounded shadow p-6 mb-8">
         <form
           action="/api/ydktopdf"
@@ -124,12 +133,23 @@ export default function Home() {
         </form>
       </div>
 
-      <footer className="mt-8 text-center w-full p-4 bg-gray-100">
+      <footer className="text-center w-full p-4 bg-gray-100">
         <p className="text-sm text-gray-500 mt-4">
           This tool is for educational purposes only.
         </p>
         <p className="text-sm text-gray-500">
           &copy; 2025 Albanian Team. All rights reserved.
+        </p>
+        <p className="text-sm text-gray-500">
+          Made with ❤️ by{" "}
+          <a
+            href="https://agostinocesarano.it"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:underline"
+          >
+            Agostino Cesarano
+          </a>
         </p>
       </footer>
     </div>
