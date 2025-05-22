@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ydkeOrYdkToPdf } from '@/lib/ydktopdf';
 import fs from 'fs/promises';
 import path from 'path';
-import { User, userParser } from '@/types/global';
+import { userParser } from '@/types/global';
 
 export async function POST(req: NextRequest) {
   const id = crypto.randomUUID();

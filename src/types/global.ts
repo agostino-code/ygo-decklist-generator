@@ -7,13 +7,13 @@ export interface User {
   eventdate: Date;
 }
 
-export function userParser(obj: any): User {
+export function userParser(obj: Record<string, unknown>): User {
   return {
-    firstname: obj.firstname,
-    lastname: obj.lastname,
-    cardgameid: obj.cardgameid,
-    country: obj.country,
-    eventname: obj.eventname,
-    eventdate: obj.eventdate
+    firstname: obj.firstname as string,
+    lastname: obj.lastname as string,
+    cardgameid: obj.cardgameid as string,
+    country: obj.country as string,
+    eventname: obj.eventname as string,
+    eventdate: obj.eventdate as Date
   };
 }
