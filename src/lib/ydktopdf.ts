@@ -161,7 +161,8 @@ async function getCardInfos(deck: TypedDeck): Promise<CardInfo[]> {
 // Generate PDF from deck and user info
 async function generatePdf(user: User, deck: TypedDeck, output: string) {
     const cardInfos = await getCardInfos(deck);
-    const formPdfBytes = fs.readFileSync('./pdf/KDE_DeckList.pdf');
+    const templatePath = path.join(process.cwd(), 'pdf', 'KDE_DeckList.pdf');
+    const formPdfBytes = fs.readFileSync(templatePath);
 
     const pdfDoc = await PDFDocument.load(formPdfBytes);
     const form = pdfDoc.getForm();
