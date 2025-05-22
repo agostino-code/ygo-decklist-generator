@@ -8,11 +8,11 @@ import { userParser } from '@/types/global';
 export async function POST(req: NextRequest) {
   const id = crypto.randomUUID();
 
-    const tmpDir = path.join('.', 'tmp');
-  // Crea la cartella tmp se non esiste
-  if (!fsSync.existsSync(tmpDir)) {
-    await fs.mkdir(tmpDir);
-  }
+  //   const tmpDir = path.join('.', 'tmp');
+  // // Crea la cartella tmp se non esiste
+  // if (!fsSync.existsSync(tmpDir)) {
+  //   await fs.mkdir(tmpDir);
+  // }
 
   const formData = await req.formData();
   const file = formData.get('file') as File;
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   let inputPathOrUrl = '';
   if (file && file.size > 0) {
     // Save file and use as input
-    inputPathOrUrl = path.join('./tmp', `${id}.ydk`);
+    inputPathOrUrl = path.join('/tmp', `${id}.ydk`);
     const arrayBuffer = await file.arrayBuffer();
     await fs.writeFile(inputPathOrUrl, Buffer.from(arrayBuffer));
   } else if (ydkeLink.startsWith('ydke://')) {
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'No file or ydke link provided' }, { status: 400 });
   }
 
-  const outputPdfPath = path.join('./tmp', `${id}.pdf`);
+  const outputPdfPath = path.join('/tmp', `${id}.pdf`);
   await ydkeOrYdkToPdf(inputPathOrUrl, outputPdfPath, user);
 
   const pdfBuffer = await fs.readFile(outputPdfPath);
