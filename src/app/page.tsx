@@ -5,9 +5,9 @@ import React, { useRef, useState } from "react";
 export default function Home() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const ydkeInputRef = useRef<HTMLInputElement>(null);
-  const [isSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     const file = fileInputRef.current?.files?.length
       ? fileInputRef.current.files[0]
       : null;
@@ -18,7 +18,35 @@ export default function Home() {
       alert("Please upload a YDK file or enter a YDKE link.");
       return;
     }
-  }
+
+    setIsSubmitting(true);
+
+    // Use fetch to POST and trigger download manually
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+
+    const response = await fetch("/api/ydktopdf", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (response.ok) {
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "decklist.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } else {
+      alert("Failed to generate PDF.");
+    }
+
+    setIsSubmitting(false);
+  };
+
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">

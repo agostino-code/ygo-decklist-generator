@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { PDFDocument} from 'pdf-lib';
 
 interface User {
     firstname: string;
@@ -174,8 +174,8 @@ async function generatePdf(user: User, deck: TypedDeck, output: string) {
     //     }
     // }
     // );
-    const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
-    form.updateFieldAppearances(helvetica);
+    // const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    // form.updateFieldAppearances(helvetica);
 
     form.getTextField('First  Middle Names').setText(user.firstname);
     const lastnameinitial = user.lastname.charAt(0).toUpperCase();

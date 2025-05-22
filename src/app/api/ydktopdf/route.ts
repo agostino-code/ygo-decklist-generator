@@ -3,8 +3,10 @@ import { ydkeOrYdkToPdf } from '@/lib/ydktopdf';
 import fs from 'fs/promises';
 import path from 'path';
 import { userParser } from '@/types/global';
+import fsSync from 'fs';
 
 export async function POST(req: NextRequest) {
+    try {
   const id = crypto.randomUUID();
 
   //   const tmpDir = path.join('.', 'tmp');
@@ -12,6 +14,12 @@ export async function POST(req: NextRequest) {
   // if (!fsSync.existsSync(tmpDir)) {
   //   await fs.mkdir(tmpDir);
   // }
+
+    // Path assoluto per la cartella tmp
+  const tmpDir = path.join(process.cwd(), 'tmp');
+  if (!fsSync.existsSync(tmpDir)) {
+    await fs.mkdir(tmpDir);
+  }
 
   const formData = await req.formData();
   const file = formData.get('file') as File;
@@ -29,7 +37,7 @@ export async function POST(req: NextRequest) {
   let inputPathOrUrl = '';
   if (file && file.size > 0) {
     // Save file and use as input
-    inputPathOrUrl = path.join('/tmp', `${id}.ydk`);
+    inputPathOrUrl = path.join(tmpDir, `${id}.ydk`);
     const arrayBuffer = await file.arrayBuffer();
     await fs.writeFile(inputPathOrUrl, Buffer.from(arrayBuffer));
   } else if (ydkeLink.startsWith('ydke://')) {
@@ -39,7 +47,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'No file or ydke link provided' }, { status: 400 });
   }
 
-  const outputPdfPath = path.join('/tmp', `${id}.pdf`);
+  const outputPdfPath = path.join(tmpDir, `${id}.pdf`);
   await ydkeOrYdkToPdf(inputPathOrUrl, outputPdfPath, user);
 
   const pdfBuffer = await fs.readFile(outputPdfPath);
@@ -55,4 +63,8 @@ export async function POST(req: NextRequest) {
       'Content-Disposition': 'attachment; filename="decklist.pdf"',
     },
   });
+  } catch (err) {
+    console.error("API error:", err);
+    return NextResponse.json({ error: (err as Error).message }, { status: 500 });
+  }
 }
