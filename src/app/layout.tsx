@@ -24,6 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <meta name="google-site-verification" content="etOV3RDcrXXH614z972ZG0mU49VBEtMgADoZkMH-LZM" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
